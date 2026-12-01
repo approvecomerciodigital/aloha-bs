@@ -1,0 +1,247 @@
+/* ── Visite ─────────────────────────────────────────────────── */
+.vs {
+  background: var(--ink);
+  color: var(--white);
+  padding: var(--section-y) 0;
+}
+.vs__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 100px);
+  align-items: stretch;
+}
+.vs__copy {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+.vs__copy .section-title {
+  font-size: clamp(42px, 5.6vw, 96px);
+}
+.vs__address {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line-light);
+  transition: background-color 0.4s, transform 0.5s var(--ease-apple);
+}
+.vs__address:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+.vs__address svg:first-child {
+  color: var(--orange);
+}
+.vs__address span {
+  display: grid;
+  color: var(--muted-light);
+  font-size: 14px;
+}
+.vs__address b {
+  color: var(--white);
+  font-size: 18px;
+}
+.vs__phones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.vs__phones a {
+  display: grid;
+  gap: 6px;
+  height: 100%;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--line-light);
+  transition: border-color 0.4s, background-color 0.4s;
+}
+.vs__phones a:hover {
+  border-color: var(--orange);
+  background: rgba(242, 107, 29, 0.08);
+}
+.vs__phones small {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-light);
+}
+.vs__phones span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.vs__phones svg {
+  color: #3ddc84;
+}
+.vs__hours {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.vs__hours div {
+  padding-top: 14px;
+  border-top: 1px solid var(--line-light);
+}
+.vs__hours dt {
+  font-size: 12px;
+  color: var(--muted-light);
+}
+.vs__hours dd {
+  font-family: var(--font-display);
+  font-size: 24px;
+  text-transform: uppercase;
+}
+.vs__ig {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--muted-light);
+  transition: color 0.3s;
+}
+.vs__ig:hover {
+  color: var(--white);
+}
+.vs__map {
+  position: relative;
+  min-height: 420px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line-light);
+}
+.vs__map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(0.4) contrast(1.05);
+}
+
+/* ── Rodapé ─────────────────────────────────────────────────── */
+.ft {
+  position: relative;
+  background: var(--ink);
+  color: var(--white);
+  padding: 60px 0 0;
+  overflow: hidden;
+  border-top: 1px solid var(--line-light);
+}
+.ft__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.ft__logo {
+  width: 120px;
+  color: var(--orange);
+}
+.ft__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted-light);
+}
+.ft__nav a:hover {
+  color: var(--white);
+}
+.ft__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+  font-size: 13px;
+  color: var(--muted-light);
+}
+.ft__giant {
+  display: block;
+  width: 100%;
+  margin: 56px 0 -6%;
+  background:
+    linear-gradient(105deg, transparent 40%, rgba(255, 225, 200, 0.85) 50%, transparent 60%) no-repeat,
+    linear-gradient(180deg, rgba(242, 107, 29, 0.95), rgba(242, 107, 29, 0.05) 92%);
+  background-size: 300% 100%, 100% 100%;
+  background-position: 120% 0, 0 0;
+  animation: ft-shine 6s cubic-bezier(0.6, 0, 0.3, 1) 1s infinite;
+}
+@keyframes ft-shine {
+  0% {
+    background-position: 120% 0, 0 0;
+  }
+  40%,
+  100% {
+    background-position: -20% 0, 0 0;
+  }
+}
+
+/* ── CTA flutuante (celular) ────────────────────────────────── */
+.mcta {
+  display: none;
+}
+@media (max-width: 900px) {
+  .vs__grid {
+    grid-template-columns: 1fr;
+  }
+  .vs__phones {
+    grid-template-columns: 1fr;
+  }
+  .vs__map {
+    min-height: 340px;
+  }
+  .ft__top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .mcta {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px 8px 8px;
+    border-radius: 999px;
+    color: var(--white);
+    background: rgba(18, 12, 8, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+    box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.6);
+    font-weight: 700;
+    font-size: 15px;
+    transform: translateY(140%);
+    transition: transform 0.7s var(--ease-apple);
+  }
+  .mcta.is-on {
+    transform: none;
+  }
+  .mcta small {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted-light);
+  }
+  .mcta__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+}

@@ -1,0 +1,199 @@
+.hd {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding: 14px var(--gutter) 0;
+  pointer-events: none;
+  transition: transform 0.7s var(--ease-apple);
+}
+.hd.is-hidden:not(.is-open) {
+  transform: translateY(-120%);
+}
+.hd__bar {
+  position: relative;
+  z-index: 2;
+  max-width: calc(var(--maxw) - 2 * var(--gutter));
+  margin: 0 auto;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 10px 0 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: var(--white);
+  pointer-events: auto;
+  transition: background-color 0.5s, border-color 0.5s, box-shadow 0.5s, -webkit-backdrop-filter 0.5s, backdrop-filter 0.5s;
+}
+.hd.is-solid .hd__bar {
+  background: rgba(18, 12, 8, 0.52);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+}
+.hd__logo {
+  display: block;
+  width: 86px;
+  margin-right: auto;
+  flex-shrink: 0;
+  perspective: 400px;
+}
+/* logo com reflexo laranja passando + "pulo" no hover */
+.hd__logo .logo {
+  width: 100%;
+  background: linear-gradient(105deg, #fff 0%, #fff 38%, var(--orange-hot) 47%, #ffd9bd 50%, var(--orange-hot) 53%, #fff 62%, #fff 100%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  animation: logo-shine 5s cubic-bezier(0.6, 0, 0.3, 1) 2s infinite;
+  filter: drop-shadow(0 4px 14px rgba(242, 107, 29, 0.35));
+  transition: transform 0.6s cubic-bezier(0.34, 1.8, 0.5, 1), filter 0.4s;
+}
+.hd__logo:hover .logo {
+  transform: translateY(-3px) rotate(-5deg) scale(1.08);
+  filter: drop-shadow(0 8px 20px rgba(242, 107, 29, 0.6));
+}
+@keyframes logo-shine {
+  0% {
+    background-position: 100% 0;
+  }
+  45%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+.hd__nav {
+  display: flex;
+  gap: 4px;
+}
+.hd__nav a {
+  position: relative;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+  border-radius: 999px;
+  transition: color 0.3s, background-color 0.3s;
+}
+.hd__nav a:hover {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.08);
+}
+.hd__burger {
+  display: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  position: relative;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.hd__burger i {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.5s var(--ease-apple), top 0.5s var(--ease-apple);
+}
+.hd__burger i:first-child {
+  top: 19px;
+}
+.hd__burger i:last-child {
+  top: 27px;
+}
+.hd.is-open .hd__burger i:first-child {
+  top: 23px;
+  transform: rotate(45deg);
+}
+.hd.is-open .hd__burger i:last-child {
+  top: 23px;
+  transform: rotate(-45deg);
+}
+
+/* menu em tela cheia (celular) */
+.hd__menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--header-h) + 48px) var(--gutter) calc(32px + env(safe-area-inset-bottom));
+  background: rgba(18, 12, 8, 0.9);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  color: var(--white);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-apple), visibility 0.5s;
+}
+.hd.is-open .hd__menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.hd__menu nav {
+  display: grid;
+  gap: 4px;
+}
+.hd__menu-mask {
+  display: block;
+  overflow: hidden;
+}
+.hd__menu-link {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: clamp(40px, 11vw, 64px);
+  line-height: 1.05;
+}
+.hd__menu-link small {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.1em;
+}
+.hd__menu-foot {
+  display: grid;
+  gap: 18px;
+}
+.hd__menu-foot p {
+  font-size: 13px;
+  color: var(--muted-light);
+}
+
+@media (max-width: 1100px) {
+  .hd__nav {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .hd {
+    padding-top: 10px;
+  }
+  .hd__bar {
+    height: 60px;
+    padding: 0 6px 0 18px;
+  }
+  .hd__logo {
+    width: 72px;
+  }
+  .hd__cta {
+    display: none;
+  }
+  .hd__burger {
+    display: block;
+  }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hd__burger {
+    display: block;
+  }
+}

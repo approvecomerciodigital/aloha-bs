@@ -1,0 +1,431 @@
+/* ── Trilho compartilhado (hero + manifesto) ───────────────── */
+.track {
+  position: relative;
+}
+
+/* ── Hero ───────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  color: var(--white);
+  background: var(--ink);
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  will-change: transform;
+}
+.hero__bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 58%;
+  /* vídeo já tratado (scripts/process-drone.mjs): nítido, sem filtro no navegador */
+}
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgba(18, 12, 8, 0.86) 0%, rgba(18, 12, 8, 0.55) 42%, rgba(18, 12, 8, 0.12) 75%),
+    linear-gradient(180deg, rgba(18, 12, 8, 0.55) 0%, rgba(18, 12, 8, 0) 26%, rgba(18, 12, 8, 0) 58%, rgba(18, 12, 8, 0.92) 100%);
+}
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: 4vw;
+  padding-top: calc(var(--header-h) + 40px);
+  padding-bottom: 40px;
+}
+.hero__copy {
+  max-width: 780px;
+}
+.hero__eyebrow {
+  margin-bottom: 26px;
+}
+.hero__script {
+  font-size: clamp(46px, 5.2vw, 88px);
+  transform: rotate(-5deg);
+  transform-origin: 0 100%;
+  margin: 0 0 -0.06em 0.04em;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.hero__title {
+  font-size: clamp(64px, 7.8vw, 140px);
+  line-height: 0.88;
+  text-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.hero__sub {
+  margin-top: 28px;
+  max-width: 46ch;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.65;
+  color: rgba(255, 245, 235, 0.8);
+}
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.hero__slot {
+  position: relative;
+  justify-self: center;
+  width: min(36vw, 540px);
+  aspect-ratio: 1;
+  margin-top: 6vh;
+}
+.hero__shadow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -7%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.35) 55%, transparent);
+  filter: blur(6px);
+}
+.hero__dust {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  width: 0;
+  height: 0;
+}
+.hero__dust i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--sand-2);
+  opacity: 0;
+}
+.hero__dust i:nth-child(3n) {
+  width: 5px;
+  height: 5px;
+}
+.hero__dust i:nth-child(4n) {
+  background: var(--sand);
+}
+
+.hero__chips {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 32px;
+}
+.hero__scroll {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.hero__scroll i {
+  position: relative;
+  width: 1px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+.hero__scroll i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--orange);
+  animation: scrollcue 2.2s var(--ease-apple) infinite;
+}
+@keyframes scrollcue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* ── A bola ─────────────────────────────────────────────────── */
+.ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.ball__drop,
+.ball__par,
+.ball__float,
+.ball__spin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+/* só o giro ganha camada própria (a posição/escala já está em .ball) */
+.ball__spin {
+  will-change: transform;
+}
+.ball__spin img {
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+
+/* ── Manifesto / pouso ──────────────────────────────────────── */
+.intro {
+  position: relative;
+  background: var(--cream);
+  padding: var(--section-y) 0 calc(var(--section-y) * 0.7);
+}
+.intro__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(40px, 6vw, 110px);
+  align-items: center;
+}
+.intro__text {
+  margin-top: 28px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: clamp(32px, 3.7vw, 62px);
+  line-height: 1.06;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+.intro__word {
+  display: inline;
+}
+.intro__pad {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 40px 80px -40px rgba(60, 30, 5, 0.45);
+  isolation: isolate;
+}
+.intro__wall {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.intro__wall video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+/* luz suave embaixo: dá chão para a sombra da bola e leitura para a legenda */
+.intro__wall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 12, 8, 0) 70%, rgba(18, 12, 8, 0.28));
+}
+.intro__slot {
+  position: absolute;
+  left: 7%;
+  width: 34%;
+  aspect-ratio: 1;
+  bottom: 7%;
+}
+.intro__shadow {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -9%;
+  height: 18%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(60, 28, 4, 0.7), rgba(60, 28, 4, 0.25) 60%, transparent);
+  filter: blur(5px);
+}
+.intro__caption {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  justify-items: end;
+  gap: 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  text-align: right;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+}
+.intro__caption .script {
+  font-size: 22px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--orange-hot);
+}
+.intro__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: clamp(64px, 9vw, 140px);
+  border-top: 1px solid var(--line);
+}
+.intro__stats > div {
+  padding: 28px 24px 0 0;
+}
+.intro__stats > div + div {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+.intro__stats dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.intro__stats dd {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(56px, 7vw, 112px);
+  line-height: 0.9;
+  color: var(--text);
+}
+.intro__stats dd small {
+  font-size: 0.4em;
+  margin-left: 6px;
+  color: var(--orange);
+}
+
+/* ── Celular ────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 0;
+    padding-top: calc(var(--header-h) + 36px);
+    padding-bottom: 0;
+  }
+  .hero__shade {
+    background:
+      linear-gradient(180deg, rgba(18, 12, 8, 0.82) 0%, rgba(18, 12, 8, 0.6) 46%, rgba(18, 12, 8, 0.2) 70%, rgba(18, 12, 8, 0.9) 100%);
+  }
+  .hero__bg video {
+    object-position: 50% 50%;
+  }
+  .hero__eyebrow {
+    margin-bottom: 18px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+  }
+  .hero__title {
+    font-size: clamp(52px, 15.5vw, 92px);
+  }
+  .hero__sub {
+    margin-top: 18px;
+    font-size: 15px;
+  }
+  .hero__ctas {
+    margin-top: 24px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero__ctas .btn {
+    --h: 52px;
+  }
+  .hero__slot {
+    width: min(58vw, 340px);
+    margin: 28px auto 14px;
+  }
+  .hero__chips {
+    gap: 8px;
+    padding-bottom: 22px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .hero__chips::-webkit-scrollbar {
+    display: none;
+  }
+  .hero__chips .glass-chip {
+    flex-shrink: 0;
+    font-size: 12px;
+    padding: 9px 13px;
+  }
+  .hero__scroll {
+    display: none;
+  }
+
+  .intro__grid {
+    grid-template-columns: 1fr;
+  }
+  .intro__pad {
+    aspect-ratio: 4 / 4.4;
+  }
+  .intro__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .intro__stats > div {
+    padding: 22px 12px 22px 0;
+  }
+  .intro__stats > div + div {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .intro__stats > div:nth-child(even) {
+    padding-left: 18px;
+    border-left: 1px solid var(--line);
+  }
+  .intro__stats > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 900px) {
+  .intro__caption {
+    right: 10px;
+    bottom: 10px;
+    padding: 6px 12px;
+  }
+  .intro__caption .script {
+    font-size: 19px;
+  }
+}
+
+/* ponto de passagem da bola (lado esquerdo do vídeo) */
+.intro__via {
+  position: absolute;
+  top: 46%;
+  right: calc(100% + clamp(10px, 1.6vw, 26px));
+  width: clamp(44px, 4.4vw, 72px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .intro__via {
+    right: auto;
+    left: 8px;
+    top: 38%;
+    width: 46px;
+  }
+}

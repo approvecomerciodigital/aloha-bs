@@ -1,0 +1,203 @@
+.sp {
+  position: relative;
+  background: var(--ink);
+  color: var(--white);
+  padding: var(--section-y) 0;
+}
+.sp__head {
+  display: grid;
+  gap: 22px;
+  margin-bottom: clamp(48px, 7vw, 100px);
+}
+.sp__title-row {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(16px, 2.4vw, 40px);
+}
+.sp__title-row .section-title {
+  flex: 0 1 auto;
+}
+.sp__slot {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(84px, 9vw, 150px);
+  aspect-ratio: 1;
+  margin-bottom: 0.4vw;
+}
+/* "chão" laranja sob a bola parada (fundo escuro: brilho em vez de sombra) */
+.sp__shadow {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: -14%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(242, 107, 29, 0.55), rgba(242, 107, 29, 0.12) 60%, transparent);
+  filter: blur(6px);
+}
+.sp__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 110px);
+  align-items: start;
+}
+.sp__stage {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+  height: calc(100svh - var(--header-h) - 56px);
+  max-height: 820px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--cocoa);
+}
+.sp__stage-inner {
+  position: absolute;
+  inset: -6% 0;
+}
+.sp__shot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.sp__shot img {
+  object-fit: cover;
+  transform: scale(1.05);
+}
+.sp__shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 12, 8, 0) 55%, rgba(18, 12, 8, 0.55));
+}
+.sp__count {
+  position: absolute;
+  left: 20px;
+  bottom: calc(6% + 20px);
+  z-index: 5;
+  font-variant-numeric: tabular-nums;
+}
+
+.sp__list {
+  counter-reset: sp;
+}
+.sp__inline {
+  display: none;
+}
+.sp__item {
+  position: relative;
+  padding: clamp(40px, 9vh, 110px) 0;
+  border-top: 1px solid var(--line-light);
+  opacity: 0.28;
+  transition: opacity 0.7s var(--ease-apple);
+}
+.sp__item:last-child {
+  border-bottom: 1px solid var(--line-light);
+}
+.sp__item.is-active {
+  opacity: 1;
+}
+.sp__num {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--orange);
+  margin-bottom: 14px;
+}
+.sp__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: clamp(52px, 6.4vw, 112px);
+  line-height: 0.9;
+  transition: transform 0.8s var(--ease-apple);
+}
+.sp__item.is-active .sp__name {
+  transform: translateX(10px);
+}
+.sp__tag {
+  font-size: clamp(26px, 2.4vw, 36px);
+  margin: 10px 0 14px;
+}
+.sp__text {
+  max-width: 44ch;
+  color: var(--muted-light);
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  .sp__title-row {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(16px, 2.4vw, 40px);
+}
+.sp__title-row .section-title {
+  flex: 0 1 auto;
+}
+.sp__slot {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(84px, 9vw, 150px);
+  aspect-ratio: 1;
+  margin-bottom: 0.4vw;
+}
+/* "chão" laranja sob a bola parada (fundo escuro: brilho em vez de sombra) */
+.sp__shadow {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: -14%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(242, 107, 29, 0.55), rgba(242, 107, 29, 0.12) 60%, transparent);
+  filter: blur(6px);
+}
+.sp__grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .sp__stage {
+    display: none;
+  }
+  .sp__item,
+  .sp__item:first-child {
+    opacity: 1;
+    padding: 0 0 56px;
+    border: 0;
+  }
+  .sp__item:last-child {
+    border: 0;
+  }
+  .sp__inline {
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 3.3;
+    border-radius: 22px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    background: var(--cocoa);
+  }
+  .sp__inline img {
+    object-fit: cover;
+  }
+  .sp__item.is-active .sp__name {
+    transform: none;
+  }
+  .sp__name {
+    font-size: clamp(48px, 14vw, 72px);
+  }
+}
+
+/* vídeo por cima da foto (a foto vira o "poster" de fallback) */
+.sp__shot video,
+.sp__inline video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sp__inline video {
+  object-position: 50% 68%;
+}
